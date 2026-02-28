@@ -1,0 +1,92 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts ── */
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap');
+
+/* ── Base reset ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0a0a0b;
+  color: #e8e8e2;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* ── Noise grain overlay ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.45;
+}
+
+/* ── Letter initial hidden state (GSAP controls reveal) ── */
+.hero-letter {
+  opacity: 0;
+  transform: translateY(20px);
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  line-height: 1;
+  color: #e8e8e2;
+  letter-spacing: 0.15em;
+}
+
+/* ── Stat items initial hidden state ── */
+.stat-item {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+/* ── Corner labels initial hidden ── */
+.corner-label {
+  opacity: 0;
+}
+
+/* ── Scroll indicator pulse ── */
+.scroll-line {
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+  50%       { opacity: 1;   transform: scaleY(1); }
+}
+
+/* ── Accent decorative lines ── */
+.h-line {
+  opacity: 0;
+}
+
+/* ── Car wrap will-change hint ── */
+.car-wrap {
+  will-change: transform;
+}
+
+/* ── Ghost brand text ── */
+.brand-ghost {
+  font-family: 'Bebas Neue', sans-serif;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(200, 240, 60, 0.07);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ── Scroll hint hidden by default ── */
+.scroll-hint {
+  opacity: 0;
+}
